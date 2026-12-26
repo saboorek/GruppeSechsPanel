@@ -3,6 +3,7 @@ import passport from 'passport';
 import { Character } from '../models/Character';
 import { DiscordUser } from '../models/DiscordUser';
 import { isDeveloper } from '../config/developers';
+import { PERMISSION_KEYS } from '../models/Role';
 import type { IPermissions } from '../models/Role';
 
 const router = Router();
@@ -35,9 +36,9 @@ async function recalculatePermissions(discordId: string, characterId: string): P
 
     if (!character) return null;
 
-    const empty: IPermissions = {
-        hasAdminAccess: false,
-    };
+    const empty = Object.fromEntries(
+        PERMISSION_KEYS.map(k => [k, false])
+    ) as unknown as IPermissions;
 
     if (isDeveloper(discordId)) {
         return Object.fromEntries(Object.keys(empty).map(k => [k, true])) as unknown as IPermissions;
