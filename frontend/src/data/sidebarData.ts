@@ -5,7 +5,7 @@ import {
     faUser,
     faIdCard,
     faRectangleList,
-    faWindowRestore, faSitemap, faUserXmark,
+    faWindowRestore, faSitemap, faUserXmark, faSliders,
 } from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import type { Permissions } from "../types/permissions";
@@ -43,6 +43,7 @@ export const sidebarItems: SidebarItemDef[] = [
             { href: '/admin/roles', title: 'Zarządzanie rangami', icon: faUserGear, permission: 'hasAdminAccess' },
             { href: '/admin/profiles', title: 'Profile postaci', icon: faUserTie, permission: 'hasAdminAccess' },
             { href: '/admin/logs', title: 'Logi', icon: faRectangleList, permission: 'hasAdminAccess' },
+            { href: '/admin/settings', title: 'Ustawienia panelu', icon: faSliders, permission: 'canManagePanelSettings' },
         ],
     },
     {

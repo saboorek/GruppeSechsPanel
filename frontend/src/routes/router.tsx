@@ -8,7 +8,8 @@ import { NoAuth } from '../pages/noAuth';
 import { Dashboard } from '../pages/dashboard.tsx';
 import { RolesPage } from '../pages/admin/RolesPage.tsx';
 import { CharactersPage } from '../pages/admin/CharactersPage.tsx';
-import {LogsPage} from "../pages/admin/LogsPage.tsx";
+import { LogsPage } from "../pages/admin/LogsPage.tsx";
+import { SettingsPage } from '../pages/admin/SettingsPage.tsx';
 
 export const router = createBrowserRouter([
     {
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
                     { path: '/admin/roles', element: <RolesPage /> },
                     { path: '/admin/profiles', element: <CharactersPage /> },
                     { path: '/admin/logs', element: <LogsPage /> },
+                    { path: '/admin/settings', element: <SettingsPage /> },
                 ],
             },
         ],

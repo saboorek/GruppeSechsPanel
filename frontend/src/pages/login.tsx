@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
-import g6logo from "../assets/logo/g6logo.png";
 import config from "../utils/config";
 import { clearBoot } from "../utils/bootSession";
+import { useLogo } from "../context/logoContext";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 
 export const Login = () => {
+    const { logo } = useLogo();
+
     useEffect(() => {
         clearBoot();
     }, []);
@@ -19,7 +21,7 @@ export const Login = () => {
     return (
         <div className="flex flex-col w-full min-h-screen items-center justify-center">
             <div className="flex flex-col items-center bg-gray-900 p-6 rounded-lg shadow-lg w-[520px] h-[380px]">
-                <img src={g6logo} alt="logo" className="mb-4"/>
+                <img src={logo} alt="logo" className="mb-4"/>
                 <h2 className="text-2xl font-semibold mb-4 text-white">Zaloguj się</h2>
                 <button
                     onClick={handleDiscordLogin}
