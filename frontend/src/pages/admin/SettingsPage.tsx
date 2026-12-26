@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUsers, faPalette, faXmark, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { faUsers, faPalette, faSwatchbook, faXmark, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { toast } from 'sonner';
 import config from '../../utils/config';
 import { PageHeader } from '../../component/ui/PageHeader';
+import { ColorsModal } from '../../component/ui/ColorsModal';
 import { usePermission } from '../../hooks/usePermission';
 import { useLogo } from '../../context/logoContext';
 import { LOGO_SRC, LOGO_THEMES, LOGO_THEME_LABELS } from '../../utils/logoThemes';
@@ -56,6 +57,7 @@ export const SettingsPage = () => {
     const [settings, setSettings] = useState<PanelSettings | null>(null);
     const [loading, setLoading] = useState(true);
     const [activeId, setActiveId] = useState<SettingId | null>(null);
+    const [colorsOpen, setColorsOpen] = useState(false);
     const [draftMax, setDraftMax] = useState('1');
     const [draftMode, setDraftMode] = useState<LogoMode>('auto');
     const [saving, setSaving] = useState(false);
@@ -167,6 +169,22 @@ export const SettingsPage = () => {
                             <FontAwesomeIcon icon={faChevronRight} className="text-gray-500 text-xs" />
                         </button>
                     ))}
+
+                    <button
+                        onClick={() => setColorsOpen(true)}
+                        className="flex items-center gap-4 bg-gray-800 hover:bg-gray-700 transition-colors rounded-lg shadow-lg px-5 py-4 text-left"
+                    >
+                        <div className="w-10 h-10 rounded-lg bg-gray-900 flex items-center justify-center shrink-0">
+                            <FontAwesomeIcon icon={faSwatchbook} className="text-red-500" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                            <div className="text-white font-semibold text-sm">Lista kolorów</div>
+                            <div className="text-gray-400 text-xs">
+                                Zdefiniowane kolory używane m.in. do poziomów zagrożenia biznesów.
+                            </div>
+                        </div>
+                        <FontAwesomeIcon icon={faChevronRight} className="text-gray-500 text-xs" />
+                    </button>
                 </div>
             )}
 
@@ -283,6 +301,8 @@ export const SettingsPage = () => {
                     </div>
                 </div>
             )}
+
+            {colorsOpen && <ColorsModal onClose={() => setColorsOpen(false)} />}
         </div>
     );
 };

@@ -16,6 +16,8 @@ import characters from './routes/characters';
 import roles from './routes/roles';
 import logs from './routes/logs';
 import settings from './routes/settings';
+import colors from './routes/colors';
+
 
 
 
@@ -95,6 +97,7 @@ app.use('/api/characters', characters);
 app.use('/api/roles', roles);
 app.use('/api/logs', logs);
 app.use('/api/settings', settings);
+app.use('/api/colors', colors);
 
 const PORT = process.env.PORT || 7000;
 
