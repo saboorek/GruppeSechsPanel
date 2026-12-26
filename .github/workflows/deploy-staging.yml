@@ -19,6 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging
     steps:
+      - name: Validate staging SSH key
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          key_file=$(mktemp)
+          trap 'rm -f "$key_file"' EXIT
+          printf '%s\n' "$VPS_SSH_KEY" > "$key_file"
+          if ! ssh-keygen -y -P "" -f "$key_file" > /dev/null 2>&1; then
+            echo "::error::The staging VPS_SSH_KEY must contain a complete, unencrypted SSH private key. See DEPLOYMENT.md."
+            exit 1
+          fi
+
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:

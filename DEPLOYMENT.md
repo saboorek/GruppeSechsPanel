@@ -176,6 +176,20 @@ Dla **każdego** środowiska dodaj osobne sekrety (Settings → Environments →
 Workflow `deploy-production.yml` używa środowiska `production`, a `deploy-staging.yml`
 środowiska `staging` — dzięki temu sekrety **nigdy się nie mieszają** między środowiskami.
 
+Jeśli staging kończy się błędem `ssh.ParsePrivateKey: ssh: no key found`, popraw sekret
+`VPS_SSH_KEY` w środowisku **staging**: wklej pełną, wielowierszową zawartość pliku
+prywatnego (nie pliku `.pub`), razem z liniami `BEGIN` i `END`, bez kodowania Base64
+całego pliku. Workflow nie podaje hasła do klucza, więc klucz musi być bez hasła.
+Możesz sprawdzić plik przed wklejeniem, nie wypisując klucza:
+
+```bash
+ssh-keygen -y -P "" -f ~/.ssh/gh-deploy > /dev/null
+```
+
+Sprawdź też, czy odpowiadający mu klucz publiczny znajduje się w `authorized_keys`
+użytkownika `VPS_USER` na VPS, a następnie ponów workflow staging. Nie publikuj
+prywatnego klucza w repozytorium ani w logach.
+
 ## 8. Jak działa automatyzacja
 
 - Push na gałąź **`master`** → uruchamia `.github/workflows/deploy-production.yml`
