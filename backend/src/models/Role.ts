@@ -36,6 +36,8 @@ const PermissionsSchema = new Schema<IPermissions>({
     hasDashboardAccess: { type: Boolean, default: false },
 }, {_id: false });
 
+export const PERMISSION_KEYS = Object.keys(PermissionsSchema.paths) as (keyof IPermissions)[];
+
 const RoleSchema = new Schema<IRole>({
     name: { type: String, required: true, unique: true, trim: true },
     type: { type: String, enum: ['role', 'rank'], default: 'role' },

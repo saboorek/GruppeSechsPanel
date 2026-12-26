@@ -1,8 +1,8 @@
-import logo from '../../../assets/logo/g6logo.png';
 import { SidebarItem } from './SidebarItem.tsx';
 import { SidebarSection } from './SidebarSection.tsx';
 import { sidebarItems } from '../../../data/sidebarData.ts';
 import { useCharacter } from '../../../context/CharacterContext.tsx';
+import { useLogo } from '../../../context/logoContext.tsx';
 import type { SidebarChildItem, SidebarItemDef } from '../../../data/sidebarData.ts';
 import { CommitInfo } from '../../ui/CommitInfo.tsx';
 
@@ -12,6 +12,7 @@ interface Props {
 
 export const Sidebar = ({ isOpen }: Props) => {
     const { selectedCharacter } = useCharacter();
+    const { logo } = useLogo();
     const perms = selectedCharacter?.permissions as any;
     const characterRoles = (selectedCharacter?.roles as any[]) ?? [];
 

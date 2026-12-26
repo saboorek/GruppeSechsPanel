@@ -1,10 +1,12 @@
 import { RouterProvider } from 'react-router-dom';
-import g6logo from "../src/assets/logo/g6logo.png";
 import { router } from './routes/router.tsx';
 import { CharacterProvider } from './context/CharacterContext';
+import { useLogo } from './context/logoContext';
 import { Toaster } from 'sonner';
 
 function App() {
+    const { logo } = useLogo();
+
     return (
         <CharacterProvider>
             <Toaster
@@ -16,7 +18,7 @@ function App() {
             />
             <div className="relative w-screen h-screen bg-[#242424] text-white overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none">
-                    <img src={g6logo} alt="logo" className="opacity-10" />
+                    <img src={logo} alt="logo" className="opacity-10" />
                 </div>
                 <div className="relative z-10 w-full h-full">
                     <RouterProvider router={router} />

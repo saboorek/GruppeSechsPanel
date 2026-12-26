@@ -1,4 +1,4 @@
-export const DEVELOPERS: string[] = (process.env.DEVELOPER_IDS ?? '328819524365320192')
+export const DEVELOPERS: string[] = (process.env.DEVELOPER_IDS ?? '')
     .split(',')
     .map(id => id.trim())
     .filter(Boolean);
