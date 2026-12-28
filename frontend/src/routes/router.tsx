@@ -10,6 +10,8 @@ import { RolesPage } from '../pages/admin/RolesPage.tsx';
 import { CharactersPage } from '../pages/admin/CharactersPage.tsx';
 import { LogsPage } from "../pages/admin/LogsPage.tsx";
 import { SettingsPage } from '../pages/admin/SettingsPage.tsx';
+import { BusinessesPage } from '../pages/business/BusinessesPage.tsx';
+import { BusinessDetailPage } from '../pages/business/BusinessDetailPage.tsx';
 
 export const router = createBrowserRouter([
     {
@@ -35,6 +37,8 @@ export const router = createBrowserRouter([
                     { path: '/admin/profiles', element: <CharactersPage /> },
                     { path: '/admin/logs', element: <LogsPage /> },
                     { path: '/admin/settings', element: <SettingsPage /> },
+                    { path: '/businesses', element: <BusinessesPage /> },
+                    { path: '/businesses/:id', element: <BusinessDetailPage /> },
                 ],
             },
         ],

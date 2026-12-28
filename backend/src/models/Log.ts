@@ -1,6 +1,6 @@
 import { Schema, model } from 'mongoose';
 
-export const LOG_CATEGORIES = ['auth', 'characters', 'roles', 'system'] as const;
+export const LOG_CATEGORIES = ['auth', 'characters', 'roles', 'system', 'businesses'] as const;
 export type LogCategory = typeof LOG_CATEGORIES[number];
 export type LogLevel = 'info' | 'warn' | 'error';
 

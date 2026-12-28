@@ -14,6 +14,8 @@ export interface IPermissions {
 
     // === Ogólne ===
     hasDashboardAccess: boolean;
+    hasBusinessAccess: boolean;
+    canManageBusinesses: boolean;
 
 }
 
@@ -34,6 +36,8 @@ const PermissionsSchema = new Schema<IPermissions>({
     canEditRanks: { type: Boolean, default: false },
     canManageCharacters: { type: Boolean, default: false },
     hasDashboardAccess: { type: Boolean, default: false },
+    hasBusinessAccess: { type: Boolean, default: false },
+    canManageBusinesses: { type: Boolean, default: false },
 }, {_id: false });
 
 export const PERMISSION_KEYS = Object.keys(PermissionsSchema.paths) as (keyof IPermissions)[];

@@ -18,6 +18,8 @@ import logs from './routes/logs';
 import settings from './routes/settings';
 import colors from './routes/colors';
 import meta from './routes/meta';
+import businesses from './routes/businesses';
+import events from './routes/events';
 
 
 
@@ -100,6 +102,8 @@ app.use('/api/logs', logs);
 app.use('/api/settings', settings);
 app.use('/api/colors', colors);
 app.use('/api/meta', meta);
+app.use('/api/businesses', businesses);
+app.use('/api/events', events);
 
 const PORT = process.env.PORT || 7000;
 

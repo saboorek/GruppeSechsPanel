@@ -1,0 +1,2 @@
+export const formatDate = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString('pl-PL') : '—');
+export const formatDateTime = (iso?: string | null) => (iso ? new Date(iso).toLocaleString('pl-PL') : '—');

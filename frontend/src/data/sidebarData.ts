@@ -3,9 +3,8 @@ import {
     faUserGear,
     faUserTie,
     faUser,
-    faIdCard,
     faRectangleList,
-    faWindowRestore, faSitemap, faUserXmark, faSliders,
+    faWindowRestore, faSitemap, faUserXmark, faSliders, faBuilding,
 } from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import type { Permissions } from "../types/permissions";
@@ -57,10 +56,9 @@ export const sidebarItems: SidebarItemDef[] = [
     },
     {
         type: 'section',
-        title: 'Security Forces Squadron',
+        title: 'Security Department',
         children: [
-            { href: '/sfs/dbids', title: 'DBIDS', icon: faIdCard, permission: 'hasAdminAccess' },
-            { href: '/sfs/reports', title: 'Raporty', icon: faRectangleList, permission: 'hasAdminAccess' },
+            { href: '/businesses', title: 'Biznesy', icon: faBuilding, permission: 'hasBusinessAccess' },
         ],
     },
     {

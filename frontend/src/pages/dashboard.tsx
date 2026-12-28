@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { faAward, faIdCard, faUserShield } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useCharacter } from "../context/CharacterContext";
+import { usePermission } from "../hooks/usePermission";
+import { UpcomingEventsCard } from "../component/business/UpcomingEventsCard";
 import config from "../utils/config";
 import { roleIconsMap } from "../utils/roleIcons";
 
@@ -15,6 +17,7 @@ interface Profile {
 
 export const Dashboard = () => {
     const { selectedCharacter } = useCharacter();
+    const canViewBusinesses = usePermission('hasBusinessAccess');
     const [result, setResult] = useState<{ id: string; profile: Profile | null } | null>(null);
 
     const characterId = selectedCharacter?._id ?? selectedCharacter?.id;
@@ -86,6 +89,8 @@ export const Dashboard = () => {
                     </div>
                 )}
             </div>
+
+            {canViewBusinesses && <UpcomingEventsCard />}
         </div>
     );
 };

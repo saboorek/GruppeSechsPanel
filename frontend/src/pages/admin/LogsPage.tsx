@@ -4,7 +4,7 @@ import config from '../../utils/config';
 import { PageHeader } from '../../component/ui/PageHeader';
 import { FilterButtons } from '../../component/ui/FilterButtons';
 
-type Category = 'all' | 'characters' | 'roles' | 'system';
+type Category = 'all' | 'characters' | 'roles' | 'businesses' | 'system';
 type Level = 'info' | 'warn' | 'error';
 
 interface LogEntry {
@@ -22,11 +22,12 @@ const categoryOptions: { value: Category; label: string }[] = [
     { value: 'all', label: 'Wszystkie' },
     { value: 'characters', label: 'Postacie' },
     { value: 'roles', label: 'Role' },
+    { value: 'businesses', label: 'Biznesy' },
     { value: 'system', label: 'System' },
 ];
 
 const categoryLabels: Record<Exclude<Category, 'all'>, string> = {
-    characters: 'Postacie', roles: 'Role', system: 'System',
+    characters: 'Postacie', roles: 'Role', businesses: 'Biznesy', system: 'System',
 };
 
 const levelStyles: Record<Level, string> = {
@@ -113,7 +114,7 @@ export const LogsPage = () => {
                             <td className="px-4 py-2 whitespace-nowrap font-mono text-xs text-gray-400">
                                 {new Date(log.createdAt).toLocaleString('pl-PL')}
                             </td>
-                            <td className="px-4 py-2 whitespace-nowrap">{categoryLabels[log.category]}</td>
+                            <td className="px-4 py-2 whitespace-nowrap">{categoryLabels[log.category] ?? log.category}</td>
                             <td className="px-4 py-2">
                                     <span className={`border px-2 py-0.5 rounded text-xs font-semibold ${levelStyles[log.level]}`}>
                                         {log.level}
