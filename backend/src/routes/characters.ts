@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { Character } from '../models/Character';
 import { DiscordUser } from '../models/DiscordUser';
-import { Role } from '../models/Role';
+import { PERMISSION_KEYS } from '../models/Role';
 import { Employee } from '../models/Employee';
 import type { IPermissions } from '../models/Role';
 import { isAuthenticated } from '../middleware/auth';
@@ -20,24 +20,9 @@ const generateIdNumber = (): string => {
 };
 
 async function getEmptyPermissions(): Promise<IPermissions> {
-    const sampleRole = await Role.findOne().lean();
-    if (sampleRole?.permissions) {
-        const empty = {} as IPermissions;
-        for (const key of Object.keys(sampleRole.permissions) as (keyof IPermissions)[]) {
-            empty[key] = false;
-        }
-        return empty;
-    }
-    return {
-        canEditRanks: false,
-        canEditRoles: false,
-        canManageCharacters: false,
-        canManagePanelSettings: false,
-        hasCharacterPageAccess: false,
-        hasDashboardAccess: false,
-        hasRolePageAccess: false,
-        hasAdminAccess: false
-    };
+    return Object.fromEntries(
+        PERMISSION_KEYS.map(key => [key, false])
+    ) as unknown as IPermissions;
 }
 
 async function getFullPermissions(): Promise<IPermissions> {
