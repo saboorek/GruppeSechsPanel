@@ -113,7 +113,7 @@ export const BusinessDetailPage = () => {
     };
 
     const deleteBusiness = async () => {
-        if (await run(`/businesses/${id}`, 'DELETE', 'Biznes został usunięty')) navigate('/sfs/businesses');
+        if (await run(`/businesses/${id}`, 'DELETE', 'Biznes został usunięty')) navigate('/businesses');
     };
 
     if (loading) return <p className="text-gray-400 italic">Ładowanie...</p>;
@@ -122,7 +122,7 @@ export const BusinessDetailPage = () => {
         return (
             <div className="text-gray-400">
                 <p className="mb-3">Nie znaleziono biznesu lub brak uprawnień.</p>
-                <Link to="/sfs/businesses" className="text-red-400 hover:text-red-300 text-sm">
+                <Link to="/businesses" className="text-red-400 hover:text-red-300 text-sm">
                     ← Wróć do listy biznesów
                 </Link>
             </div>
@@ -133,7 +133,7 @@ export const BusinessDetailPage = () => {
         <div>
             <div className="mb-6">
                 <Link
-                    to="/sfs/businesses"
+                    to="/businesses"
                     className="inline-flex items-center gap-2 text-xs text-gray-400 hover:text-white transition-colors mb-2"
                 >
                     <FontAwesomeIcon icon={faArrowLeft} />
